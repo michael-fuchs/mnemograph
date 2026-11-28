@@ -28,7 +28,7 @@ askama = "0.16"
 askama_web = { version = "0.16", features = ["axum-0.8"] }
 comrak = { version = "0.56", default-features = false }
 percent-encoding = "2"
-rand = "0.9"
+rand = "0.10"
 base64 = "0.23.1"
 sha2 = "0.10"
 datastar = { version = "0.4", features = ["axum"] }
