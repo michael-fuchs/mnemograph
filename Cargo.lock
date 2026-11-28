@@ -1825,7 +1825,7 @@ dependencies = [
  "jsonwebtoken",
  "mnemograph-core",
  "percent-encoding",
- "rand 0.9.5",
+ "rand 0.10.3",
  "rand_core 0.6.4",
  "reqwest",
  "rmcp",
@@ -1850,7 +1850,7 @@ version = "0.1.0"
 dependencies = [
  "base64 0.23.1",
  "comrak",
- "rand 0.9.5",
+ "rand 0.10.3",
  "rusqlite",
  "rusqlite_migration",
  "serde_json",
