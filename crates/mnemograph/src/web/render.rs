@@ -7,8 +7,8 @@ use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::fmt::{self, Write};
 
-use comrak::adapters::CodefenceRendererAdapter;
-use comrak::nodes::{NodeLink, NodeValue, Sourcepos};
+use comrak::adapters::{CodefenceMeta, CodefenceRendererAdapter};
+use comrak::nodes::{NodeLink, NodeValue};
 use comrak::options::Plugins;
 use comrak::{Arena, Options, format_html_with_plugins, parse_document};
 use mnemograph_core::title_key;
@@ -57,14 +57,9 @@ pub fn render(markdown: &str, stubs: &HashSet<String>) -> Rendered {
             // Wikilinks become ordinary links to the page (or stub) in the web UI.
             NodeValue::WikiLink(link) => {
                 let stub = stubs.contains(&title_key(&link.url));
-                data.value = NodeValue::Link(Box::new(NodeLink {
-                    url: page_url(link.url.trim()),
-                    title: if stub {
-                        STUB_TOOLTIP.to_owned()
-                    } else {
-                        String::new()
-                    },
-                }));
+                let title = if stub { STUB_TOOLTIP } else { "" };
+                data.value =
+                    NodeValue::Link(Box::new(NodeLink::new(page_url(link.url.trim()), title)));
             }
             NodeValue::CodeBlock(block) if block.info.trim() == "mermaid" => has_mermaid = true,
             _ => {}
@@ -87,16 +82,9 @@ pub fn render(markdown: &str, stubs: &HashSet<String>) -> Rendered {
 struct MermaidRenderer;
 
 impl CodefenceRendererAdapter for MermaidRenderer {
-    fn write(
-        &self,
-        output: &mut dyn Write,
-        _lang: &str,
-        _meta: &str,
-        code: &str,
-        _sourcepos: Option<Sourcepos>,
-    ) -> fmt::Result {
+    fn write(&self, output: &mut dyn Write, codefence: &CodefenceMeta<'_>) -> fmt::Result {
         output.write_str("<pre class=\"mermaid\">")?;
-        output.write_str(&escape_html(code))?;
+        output.write_str(&escape_html(codefence.code))?;
         output.write_str("</pre>\n")
     }
 }
