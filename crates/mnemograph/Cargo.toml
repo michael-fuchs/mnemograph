@@ -30,7 +30,7 @@ comrak = { version = "0.56", default-features = false }
 percent-encoding = "2"
 rand = "0.9"
 base64 = "0.23.1"
-sha2 = "0.10"
+sha2 = "0.11"
 datastar = { version = "0.4", features = ["axum"] }
 futures = "0.3"
 toml = "1"
@@ -40,5 +40,5 @@ rusqlite.workspace = true
 ed25519-dalek = { version = "3.0.0", features = ["pkcs8", "pem", "rand_core"] }
 rand_core = { version = "0.6", features = ["getrandom"] }
 rmcp = { workspace = true, features = ["client", "transport-streamable-http-client-reqwest"] }
-sha2 = "0.10"
+sha2 = "0.11"
 tempfile.workspace = true
